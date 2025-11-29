@@ -1,0 +1,462 @@
+/* CSS para Página de Orçamento - EcoBytes */
+
+/* Reset e Estilos Base */
+.orcamento-hero {
+    background: linear-gradient(135deg, #2E8B57, #1F6B41);
+    color: #FFFFFF;
+    padding: 120px 0 60px;
+    margin-top: 70px;
+}
+
+.orcamento-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.orcamento-header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.orcamento-header p {
+    font-size: 20px;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* Seção do Formulário */
+.formulario-orcamento {
+    padding: 80px 0;
+    background-color: #F7FAFC;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Layout Principal do Formulário */
+.form-orcamento {
+    background: #FFFFFF;
+    padding: 48px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 48px;
+}
+
+.form-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #2D3748;
+    margin-bottom: 32px;
+    text-align: center;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 16px;
+}
+
+/* Grid do Formulário */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+.form-group label {
+    font-weight: 600;
+    color: #2D3748;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group label::after {
+    content: '*';
+    color: #E53E3E;
+    margin-left: 4px;
+}
+
+.form-group:has(input:not([required])) label::after,
+.form-group:has(select:not([required])) label::after,
+.form-group:has(textarea:not([required])) label::after {
+    content: '';
+}
+
+/* Campos de Input */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    background-color: #FFFFFF;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2E8B57;
+    box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #CBD5E0;
+}
+
+/* Select Estilizado */
+.form-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23718096'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    padding-right: 48px;
+}
+
+/* Textarea */
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+/* File Input */
+.form-group input[type="file"] {
+    padding: 8px;
+    border: 2px dashed #E2E8F0;
+    background-color: #F7FAFC;
+}
+
+.form-group input[type="file"]:hover {
+    border-color: #2E8B57;
+    background-color: #F0FFF4;
+}
+
+.form-group small {
+    color: #718096;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Informação de Unidade */
+.unidade-info {
+    color: #2E8B57 !important;
+    font-weight: 500;
+    font-size: 12px !important;
+    margin-top: 4px;
+}
+
+/* Checkbox Termos */
+.form-termos {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 32px 0;
+    padding: 20px;
+    background-color: #F7FAFC;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+}
+
+.form-termos input[type="checkbox"] {
+    margin-top: 2px;
+    transform: scale(1.2);
+}
+
+.form-termos label {
+    font-size: 14px;
+    color: #4A5568;
+    line-height: 1.5;
+}
+
+.form-termos a {
+    color: #2E8B57;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-termos a:hover {
+    text-decoration: underline;
+}
+
+/* Ações do Formulário */
+.form-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+    background: #2E8B57;
+    color: #FFFFFF;
+    border-color: #2E8B57;
+}
+
+.btn-primary:hover {
+    background: #1F6B41;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(46, 139, 87, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #2E8B57;
+    border-color: #2E8B57;
+}
+
+.btn-secondary:hover {
+    background: #2E8B57;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 18px 40px;
+    font-size: 18px;
+}
+
+/* Informações de Contato */
+.contato-info {
+    background: #FFFFFF;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #2E8B57;
+}
+
+.contato-info h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2D3748;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.contato-detalhes p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: #4A5568;
+    font-size: 16px;
+}
+
+.contato-detalhes i {
+    color: #2E8B57;
+    width: 20px;
+    text-align: center;
+}
+
+.contato-detalhes strong {
+    color: #2D3748;
+    min-width: 140px;
+}
+
+/* Estados de Validação */
+.form-group input:invalid:not(:focus):not(:placeholder-shown) {
+    border-color: #E53E3E;
+    background-color: #FEF5F5;
+}
+
+.form-group input:valid:not(:focus):not(:placeholder-shown) {
+    border-color: #38A169;
+    background-color: #F0FFF4;
+}
+
+/* Loading State */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn:disabled:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .form-orcamento {
+        padding: 32px;
+    }
+    
+    .orcamento-header h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .orcamento-hero {
+        padding: 100px 0 40px;
+        margin-top: 60px;
+    }
+    
+    .orcamento-header h1 {
+        font-size: 32px;
+    }
+    
+    .orcamento-header p {
+        font-size: 18px;
+    }
+    
+    .formulario-orcamento {
+        padding: 40px 0;
+    }
+    
+    .form-orcamento {
+        padding: 24px;
+        margin-bottom: 32px;
+    }
+    
+    .form-title {
+        font-size: 28px;
+        margin-bottom: 24px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .contato-detalhes p {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    
+    .contato-detalhes strong {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .orcamento-header h1 {
+        font-size: 28px;
+    }
+    
+    .orcamento-header p {
+        font-size: 16px;
+    }
+    
+    .form-orcamento {
+        padding: 20px;
+    }
+    
+    .form-title {
+        font-size: 24px;
+    }
+    
+    .form-termos {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .form-termos label {
+        font-size: 13px;
+    }
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-orcamento {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.contato-info {
+    animation: fadeIn 0.6s ease-out 0.2s both;
+}
+
+/* Estados de Foco para Acessibilidade */
+.btn:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #2E8B57;
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    .header,
+    .footer,
+    .contato-info,
+    .form-actions .btn-secondary {
+        display: none;
+    }
+    
+    .formulario-orcamento {
+        padding: 0;
+        background: white;
+    }
+    
+    .form-orcamento {
+        box-shadow: none;
+        border: 1px solid #E2E8F0;
+    }
+    
+    .btn-primary {
+        background: white;
+        color: black;
+        border: 1px solid black;
+    }
+}

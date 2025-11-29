@@ -1,0 +1,743 @@
+/* CSS para Página de Cadastro - EcoBytes */
+
+/* Reset e Estilos Base */
+.cadastro-hero {
+    background: linear-gradient(135deg, #2E8B57, #1F6B41);
+    color: #FFFFFF;
+    padding: 120px 0 60px;
+    margin-top: 70px;
+}
+
+.cadastro-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cadastro-header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.cadastro-header p {
+    font-size: 20px;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* Seção do Formulário */
+.formulario-cadastro {
+    padding: 80px 0;
+    background-color: #F7FAFC;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Layout Principal do Cadastro */
+.cadastro-content {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 48px;
+    align-items: start;
+}
+
+.form-cadastro {
+    background: #FFFFFF;
+    padding: 48px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.form-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #2D3748;
+    margin-bottom: 32px;
+    text-align: center;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 16px;
+}
+
+/* Grid do Formulário */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+.form-group label {
+    font-weight: 600;
+    color: #2D3748;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group label::after {
+    content: '*';
+    color: #E53E3E;
+    margin-left: 4px;
+}
+
+.form-group:has(input:not([required])) label::after,
+.form-group:has(select:not([required])) label::after {
+    content: '';
+}
+
+/* Radio Group */
+.radio-group {
+    display: flex;
+    gap: 32px;
+    margin-top: 8px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 12px 20px;
+    border: 2px solid #E2E8F0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: #FFFFFF;
+}
+
+.radio-option:hover {
+    border-color: #CBD5E0;
+    background: #F7FAFC;
+}
+
+.radio-option input[type="radio"] {
+    display: none;
+}
+
+.radio-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #CBD5E0;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.radio-option input[type="radio"]:checked + .radio-custom {
+    border-color: #2E8B57;
+    background: #2E8B57;
+}
+
+.radio-option input[type="radio"]:checked + .radio-custom::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.radio-option input[type="radio"]:checked ~ span {
+    color: #2E8B57;
+    font-weight: 600;
+}
+
+.radio-option input[type="radio"]:checked ~ .radio-option {
+    border-color: #2E8B57;
+    background: #F0FFF4;
+}
+
+/* Campos de Input */
+.form-group input,
+.form-group select {
+    padding: 12px 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    background-color: #FFFFFF;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #2E8B57;
+    box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: #CBD5E0;
+}
+
+/* Select Estilizado */
+.form-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23718096'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    padding-right: 48px;
+}
+
+/* Campo de Senha */
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 50px;
+    width: 100%;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #718096;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.toggle-password:hover {
+    color: #2D3748;
+    background: #EDF2F7;
+}
+
+/* Indicador de Força da Senha */
+.password-strength {
+    margin-top: 8px;
+}
+
+.strength-bar {
+    height: 4px;
+    background: #E2E8F0;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 4px;
+    position: relative;
+}
+
+.strength-bar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: #E53E3E;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.strength-bar.fraca::after {
+    width: 25%;
+    background: #E53E3E;
+}
+
+.strength-bar.media::after {
+    width: 50%;
+    background: #D69E2E;
+}
+
+.strength-bar.forte::after {
+    width: 75%;
+    background: #38A169;
+}
+
+.strength-bar.muito-forte::after {
+    width: 100%;
+    background: #2E8B57;
+}
+
+.strength-text {
+    font-size: 12px;
+    color: #718096;
+    font-weight: 500;
+}
+
+.strength-bar.fraca ~ .strength-text { color: #E53E3E; }
+.strength-bar.media ~ .strength-text { color: #D69E2E; }
+.strength-bar.forte ~ .strength-text { color: #38A169; }
+.strength-bar.muito-forte ~ .strength-text { color: #2E8B57; }
+
+/* Checkbox Options */
+.checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #F7FAFC;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+}
+
+.checkbox-option input[type="checkbox"] {
+    margin-top: 2px;
+    transform: scale(1.2);
+}
+
+.checkbox-option label {
+    font-size: 14px;
+    color: #4A5568;
+    line-height: 1.5;
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+.checkbox-option label::after {
+    content: '' !important;
+}
+
+/* Checkbox Termos */
+.form-termos {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 32px 0;
+    padding: 20px;
+    background-color: #F7FAFC;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+}
+
+.form-termos input[type="checkbox"] {
+    margin-top: 2px;
+    transform: scale(1.2);
+}
+
+.form-termos label {
+    font-size: 14px;
+    color: #4A5568;
+    line-height: 1.5;
+}
+
+.form-termos a {
+    color: #2E8B57;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-termos a:hover {
+    text-decoration: underline;
+}
+
+/* Ações do Formulário */
+.form-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+    background: #2E8B57;
+    color: #FFFFFF;
+    border-color: #2E8B57;
+}
+
+.btn-primary:hover {
+    background: #1F6B41;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(46, 139, 87, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #2E8B57;
+    border-color: #2E8B57;
+}
+
+.btn-secondary:hover {
+    background: #2E8B57;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 18px 40px;
+    font-size: 18px;
+}
+
+/* Link para Login */
+.login-link {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.login-link p {
+    color: #718096;
+    margin: 0;
+}
+
+.login-link a {
+    color: #2E8B57;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Sidebar de Benefícios */
+.beneficios-cadastro {
+    background: #FFFFFF;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 100px;
+}
+
+.beneficios-cadastro h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2D3748;
+    margin-bottom: 24px;
+    text-align: center;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 16px;
+}
+
+.beneficios-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.beneficio-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 8px;
+    background: #F7FAFC;
+    border: 1px solid #E2E8F0;
+    transition: all 0.3s ease;
+}
+
+.beneficio-item:hover {
+    border-color: #2E8B57;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.beneficio-item i {
+    font-size: 20px;
+    color: #2E8B57;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.beneficio-item h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2D3748;
+    margin-bottom: 4px;
+}
+
+.beneficio-item p {
+    font-size: 14px;
+    color: #718096;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Informações de Segurança */
+.seguranca-info {
+    background: linear-gradient(135deg, #F0FFF4, #E6FFFA);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #C6F6D5;
+    text-align: center;
+}
+
+.seguranca-info h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #22543D;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.seguranca-info p {
+    font-size: 14px;
+    color: #22543D;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Estados de Validação */
+.form-group input:invalid:not(:focus):not(:placeholder-shown) {
+    border-color: #E53E3E;
+    background-color: #FEF5F5;
+}
+
+.form-group input:valid:not(:focus):not(:placeholder-shown) {
+    border-color: #38A169;
+    background-color: #F0FFF4;
+}
+
+/* Campos PJ */
+.campo-pj {
+    transition: all 0.3s ease;
+}
+
+.campo-pj.mostrar {
+    display: flex !important;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading State */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn:disabled:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+    .cadastro-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    
+    .beneficios-cadastro {
+        position: static;
+        order: -1;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .form-cadastro {
+        padding: 32px;
+    }
+    
+    .cadastro-header h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cadastro-hero {
+        padding: 100px 0 40px;
+        margin-top: 60px;
+    }
+    
+    .cadastro-header h1 {
+        font-size: 32px;
+    }
+    
+    .cadastro-header p {
+        font-size: 18px;
+    }
+    
+    .formulario-cadastro {
+        padding: 40px 0;
+    }
+    
+    .form-cadastro {
+        padding: 24px;
+    }
+    
+    .form-title {
+        font-size: 28px;
+        margin-bottom: 24px;
+    }
+    
+    .radio-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .beneficios-cadastro {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .cadastro-header h1 {
+        font-size: 28px;
+    }
+    
+    .cadastro-header p {
+        font-size: 16px;
+    }
+    
+    .form-cadastro {
+        padding: 20px;
+    }
+    
+    .form-title {
+        font-size: 24px;
+    }
+    
+    .form-termos {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .form-termos label {
+        font-size: 13px;
+    }
+    
+    .beneficio-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-cadastro {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.beneficios-cadastro {
+    animation: fadeIn 0.6s ease-out 0.2s both;
+}
+
+/* Estados de Foco para Acessibilidade */
+.btn:focus,
+.form-group input:focus,
+.form-group select:focus,
+.toggle-password:focus,
+.radio-option:focus-within {
+    outline: 2px solid #2E8B57;
+    outline-offset: 2px;
+}
+
+/* Custom Scrollbar */
+.beneficios-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.beneficios-list::-webkit-scrollbar-track {
+    background: #F7FAFC;
+    border-radius: 3px;
+}
+
+.beneficios-list::-webkit-scrollbar-thumb {
+    background: #CBD5E0;
+    border-radius: 3px;
+}
+
+.beneficios-list::-webkit-scrollbar-thumb:hover {
+    background: #A0AEC0;
+}
+
+/* Print Styles */
+@media print {
+    .header,
+    .footer,
+    .beneficios-cadastro,
+    .form-actions .btn-secondary,
+    .login-link {
+        display: none;
+    }
+    
+    .formulario-cadastro {
+        padding: 0;
+        background: white;
+    }
+    
+    .form-cadastro {
+        box-shadow: none;
+        border: 1px solid #E2E8F0;
+    }
+    
+    .btn-primary {
+        background: white;
+        color: black;
+        border: 1px solid black;
+    }
+}

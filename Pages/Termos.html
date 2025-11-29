@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termos de Uso – Ecobytes</title>
+
+<style>
+
+/* ===== VARIÁVEIS ===== */
+:root {
+  --primary-green: #2e7d32;
+  --primary-green-light: #4caf50;
+  --primary-green-dark: #1b5e20;
+  --secondary-beige: #f5f5dc;
+  --accent-brown: #8d6e63;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --text-white: #ffffff;
+  --background-light: #f8f9fa;
+  --background-white: #ffffff;
+  --border-light: #e0e0e0;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 5px 15px rgba(0, 0, 0, 0.15);
+  --border-radius: 8px;
+  --transition: all 0.3s ease;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--background-light);
+  color: var(--text-dark);
+}
+
+/* ================================
+   CONTAINER LEGAL
+================================ */
+.legal-page {
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 40px;
+  background: var(--background-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  line-height: 1.7;
+}
+
+.legal-page h1 {
+  font-size: 2.6rem;
+  color: var(--primary-green-dark);
+  margin-bottom: 15px;
+}
+
+.legal-page h2 {
+  font-size: 1.8rem;
+  margin-top: 40px;
+  border-left: 6px solid var(--primary-green);
+  padding-left: 12px;
+}
+
+.legal-page p,
+.legal-page li {
+  color: var(--text-light);
+}
+
+.legal-page ul {
+  padding-left: 20px;
+}
+
+/* ==========================
+   BOTÕES RECOLHÍVEIS
+========================== */
+.toggle-btn {
+  display: inline-block;
+  background: var(--primary-green);
+  color: var(--text-white);
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  margin: 8px 0;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.toggle-btn:hover {
+  background: var(--primary-green-dark);
+  transform: translateY(-2px);
+}
+
+.collapsible {
+  max-height: 0;
+  overflow: hidden;
+  background: var(--background-light);
+  border-radius: var(--border-radius);
+  padding: 0 15px;
+  transition: max-height 0.4s ease;
+  border-left: 4px solid var(--primary-green-light);
+}
+
+/* ==========================
+   BOTÃO VOLTAR AO TOPO
+========================== */
+#backToTop {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--primary-green);
+  color: #fff;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+#backToTop:hover {
+  background: var(--primary-green-dark);
+  transform: translateY(-3px);
+}
+
+/* ==========================
+      POP-UP
+========================== */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 30px;
+  width: 90%;
+  max-width: 450px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-hover);
+  position: relative;
+  animation: popupFade .3s ease;
+}
+
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+@keyframes popupFade {
+  from { opacity: 0; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- ================================
+     CONTEÚDO
+================================ -->
+<section class="legal-page">
+
+<h1>Termos de Uso – Ecobytes</h1>
+<p><em>Última atualização: 2025</em></p>
+
+<h2>1. Aceitação dos Termos</h2>
+<p>Ao acessar e utilizar o site Ecobytes, você declara ter lido, compreendido e concordado com estes Termos.</p>
+
+<span class="toggle-btn" data-target="sec1">Ler Mais</span>
+<div class="collapsible" id="sec1">
+  <p>O uso contínuo do site implica aceitação integral dos termos aqui descritos...</p>
+</div>
+
+<h2>2. Uso Permitido</h2>
+<p>O usuário se compromete a utilizar o site de forma ética e responsável.</p>
+
+<h2>3. Propriedade Intelectual</h2>
+<p>Todo conteúdo do Ecobytes é protegido por direitos autorais.</p>
+
+<h2>4. Responsabilidades do Usuário</h2>
+<p>Você concorda em não utilizar o site para atividades ilícitas.</p>
+
+<h2>5. Alterações dos Termos</h2>
+<p>A Ecobytes reserva-se o direito de modificar estes Termos a qualquer momento.</p>
+
+<h2>6. Contato</h2>
+<p>Para dúvidas ou solicitações: <strong>contato@ecobytes.com</strong></p>
+
+</section>
+
+<button id="backToTop">↑</button>
+
+<!-- ================================
+     POP-UP
+================================ -->
+<div class="popup-overlay">
+  <div class="popup-content">
+    <span class="popup-close">&times;</span>
+    <h2>Aviso Importante</h2>
+    <p>Este é um pop-up de exemplo totalmente funcional.</p>
+  </div>
+</div>
+
+<script>
+
+/* ===============================
+      BOTÃO VOLTAR AO TOPO
+================================ */
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+    backToTop.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ===============================
+      SEÇÕES RECOLHÍVEIS
+================================ */
+document.querySelectorAll(".toggle-btn[data-target]").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = document.getElementById(button.dataset.target);
+
+    if (target.style.maxHeight) {
+      target.style.maxHeight = null;
+      button.innerText = "Ler Mais";
+    } else {
+      target.style.maxHeight = target.scrollHeight + "px";
+      button.innerText = "Recolher";
+    }
+  });
+});
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cadastro - EcoBytes">
+    <title>Cadastro - EcoBytes</title>
+    <link rel="shortcut icon" href="../Assets/Logo (1).png" type="image/png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/cadastro.css">
+</head>
+<body>
+    <!-- Skip Link para Acessibilidade -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav" aria-label="Navegação principal">
+            <div class="nav-container">
+
+                <!-- Logo (IMAGEM) -->
+                <a href="../index.html" class="logo">
+                    <img src="../Assets/Logo (1).png" alt="Logo Ecobytes">
+                    <span>Ecobytes</span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <ul class="nav-menu" role="menubar">
+                    <li role="none"><a href="../index.html#home" role="menuitem">Início</a></li>
+                    <li role="none"><a href="../index.html#sobre" role="menuitem">Sobre Nós</a></li>
+                    <li role="none"><a href="../index.html#produtos" role="menuitem">Produtos</a></li>
+                    <li role="none"><a href="../index.html#contato" role="menuitem">Contato</a></li>
+                </ul>
+                <!-- CTA GROUP -->
+                <div class="btn-group">
+                    <a href="orcamento.html" class="btn btn-secondary" target="_blank">Orçamento</a>
+                    <a href="testecadastro.html" class="btn btn-secondary botao-login" target="_blank">
+                        <i class="fas fa-user"></i> Cadastrar
+                    </a>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main id="main-content">
+        <section class="cadastro-hero">
+            <div class="container">
+                <div class="cadastro-header">
+                    <h1>Crie sua Conta</h1>
+                    <p>Junte-se à EcoBytes e faça parte do movimento sustentável</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="formulario-cadastro">
+            <div class="container">
+                <div class="cadastro-content">
+                    <!-- Formulário de Cadastro -->
+                    <form class="form-cadastro" id="formCadastro" aria-labelledby="form-title">
+                        <h2 id="form-title" class="form-title">Informações Pessoais</h2>
+                        
+                        <div class="form-grid">
+                            <!-- Tipo de Pessoa -->
+                            <div class="form-group full-width">
+                                <label>Tipo de Cadastro *</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="tipoPessoa" value="pf" checked>
+                                        <span class="radio-custom"></span>
+                                        Pessoa Física
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="tipoPessoa" value="pj">
+                                        <span class="radio-custom"></span>
+                                        Pessoa Jurídica
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Nome/Razão Social -->
+                            <div class="form-group full-width">
+                                <label for="nome" id="labelNome">Nome Completo *</label>
+                                <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+                            </div>
+
+                            <!-- CPF/CNPJ -->
+                            <div class="form-group">
+                                <label for="documento" id="labelDocumento">CPF *</label>
+                                <input type="text" id="documento" name="documento" required placeholder="000.000.000-00">
+                            </div>
+
+                            <!-- Telefone -->
+                            <div class="form-group">
+                                <label for="telefone">Telefone *</label>
+                                <input type="tel" id="telefone" name="telefone" required placeholder="(11) 99999-9999">
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email">E-mail *</label>
+                                <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                            </div>
+
+                            <!-- Confirmação de Email -->
+                            <div class="form-group">
+                                <label for="confirmarEmail">Confirmar E-mail *</label>
+                                <input type="email" id="confirmarEmail" name="confirmarEmail" required placeholder="confirme@seu.email">
+                            </div>
+
+                            <!-- Campos específicos para PJ -->
+                            <div class="form-group full-width campo-pj" style="display: none;">
+                                <label for="razaoSocial">Razão Social *</label>
+                                <input type="text" id="razaoSocial" name="razaoSocial" placeholder="Razão Social da empresa">
+                            </div>
+
+                            <div class="form-group campo-pj" style="display: none;">
+                                <label for="inscricaoEstadual">Inscrição Estadual</label>
+                                <input type="text" id="inscricaoEstadual" name="inscricaoEstadual" placeholder="ISENTO ou número">
+                            </div>
+
+                            <!-- Endereço -->
+                            <div class="form-group">
+                                <label for="cep">CEP *</label>
+                                <input type="text" id="cep" name="cep" required placeholder="00000-000">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="logradouro">Logradouro *</label>
+                                <input type="text" id="logradouro" name="logradouro" required placeholder="Rua, Avenida, etc.">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="numero">Número *</label>
+                                <input type="text" id="numero" name="numero" required placeholder="123">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="complemento">Complemento</label>
+                                <input type="text" id="complemento" name="complemento" placeholder="Apto, Bloco, etc.">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bairro">Bairro *</label>
+                                <input type="text" id="bairro" name="bairro" required placeholder="Seu bairro">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cidade">Cidade *</label>
+                                <input type="text" id="cidade" name="cidade" required placeholder="Sua cidade">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="estado">Estado *</label>
+                                <select id="estado" name="estado" required>
+                                    <option value="">Selecione</option>
+                                    <option value="AC">Acre</option>
+                                    <option value="AL">Alagoas</option>
+                                    <option value="AP">Amapá</option>
+                                    <option value="AM">Amazonas</option>
+                                    <option value="BA">Bahia</option>
+                                    <option value="CE">Ceará</option>
+                                    <option value="DF">Distrito Federal</option>
+                                    <option value="ES">Espírito Santo</option>
+                                    <option value="GO">Goiás</option>
+                                    <option value="MA">Maranhão</option>
+                                    <option value="MT">Mato Grosso</option>
+                                    <option value="MS">Mato Grosso do Sul</option>
+                                    <option value="MG">Minas Gerais</option>
+                                    <option value="PA">Pará</option>
+                                    <option value="PB">Paraíba</option>
+                                    <option value="PR">Paraná</option>
+                                    <option value="PE">Pernambuco</option>
+                                    <option value="PI">Piauí</option>
+                                    <option value="RJ">Rio de Janeiro</option>
+                                    <option value="RN">Rio Grande do Norte</option>
+                                    <option value="RS">Rio Grande do Sul</option>
+                                    <option value="RO">Rondônia</option>
+                                    <option value="RR">Roraima</option>
+                                    <option value="SC">Santa Catarina</option>
+                                    <option value="SP">São Paulo</option>
+                                    <option value="SE">Sergipe</option>
+                                    <option value="TO">Tocantins</option>
+                                </select>
+                            </div>
+
+                            <!-- Senha -->
+                            <div class="form-group">
+                                <label for="senha">Senha *</label>
+                                <div class="password-field">
+                                    <input type="password" id="senha" name="senha" required aria-required="true" placeholder="Crie uma senha forte">
+                                    <button type="button" class="toggle-password" aria-label="Mostrar senha">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-bar"></div>
+                                    <span class="strength-text">Força da senha</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmarSenha">Confirmar Senha *</label>
+                                <div class="password-field">
+                                    <input type="password" id="confirmarSenha" name="confirmarSenha" required aria-required="true" placeholder="Repita sua senha">
+                                    <button type="button" class="toggle-password" aria-label="Mostrar senha">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Newsletter -->
+                            <div class="form-group full-width">
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="newsletter" name="newsletter" checked>
+                                    <label for="newsletter">
+                                        Desejo receber novidades, promoções e conteúdos sobre sustentabilidade por e-mail
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Botão de Envio -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-user-plus"></i>
+                                Criar Conta
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fas fa-redo"></i>
+                                Limpar Formulário
+                            </button>
+                        </div>
+                    </form>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" aria-labelledby="footer-heading">
+        <div class="container">
+
+            <h2 id="footer-heading" class="visually-hidden">Rodapé da Ecobytes</h2>
+
+            <!-- Conteúdo principal do footer -->
+            <div class="footer-content">
+
+                <!-- Coluna 1 — Logo + redes sociais -->
+                <div class="footer-section">
+                    <a href="../index.html" class="logo">
+                        <img src="../Assets/Logo (1).png" alt="Logo Ecobytes">
+                        <span>Ecobytes</span>
+                    </a>
+
+                    <p>Cuidar do futuro começa hoje.</p>
+
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+
+                <!-- Coluna 2 — Links rápidos -->
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html#home">Início</a></li>
+                        <li><a href="../index.html#sobre">Sobre Nós</a></li>
+                        <li><a href="../index.html#produtos">Produtos</a></li>
+                        <li><a href="orcamento.html">Orçamento</a></li>
+                        <li><a href="../index.html#contato">Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3 — Contato -->
+                <div class="footer-section">
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> contato@ecobytes.com</p>
+                        <p><i class="fas fa-phone"></i> (11) 95157-2452</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Rua das Sustentáveis, 770 Bairro: Vila Ecos</p>
+                    </div>
+                </div>
+
+            </div>
+            <!-- fim do footer-content -->
+
+            <!-- Rodapé inferior -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 Essencial Code. Todos os direitos reservados.</p>
+
+                <div class="footer-links">
+                    <a href="../Pages/privacidade.html">Política de Privacidade</a>
+                    <a href="../Pages/Termos.html">Termos de Uso</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../Java/cadastro.js"></script>
+</body>
+</html>
